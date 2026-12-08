@@ -43,7 +43,7 @@ Ensure your system meets the following minimum requirements:
 <Tabs className="unique-tabs" groupId="operating-systems">
   <TabItem value="linux" label="Linux" default>
        :::important[requirements]
-       - To use the portable format `.AppImage`, install libfuse2: `sudo apt install libfuse2`  
+       - To use the portable format `.AppImage`, install libfuse2 (or libfuse2t64 on ≥ Ubuntu 26.04): `sudo apt install libfuse2`  
        - Most Linux operating system distributions include Tk. If not already installed: `sudo apt install tk` 
        ::: 
 
