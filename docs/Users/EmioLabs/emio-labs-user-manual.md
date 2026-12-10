@@ -32,7 +32,7 @@ This desktop application is designed to teach soft robotics through interactive 
 
 Ensure your system meets the following minimum requirements:
 
-- Operating System (OS) minimum: Windows 10, Ubuntu 22.04 or MacOS14
+- Operating System (OS) minimum: Windows 11, Ubuntu 24.04 or MacOS15
 - RAM: 16GB minimum
 - Storage: 2GB free space
 
@@ -44,7 +44,6 @@ Ensure your system meets the following minimum requirements:
   <TabItem value="linux" label="Linux" default>
        :::important[requirements]
        - To use the portable format `.AppImage`, install libfuse2 (or libfuse2t64 on ≥ Ubuntu 26.04): `sudo apt install libfuse2`  
-       - Most Linux operating system distributions include Tk. If not already installed: `sudo apt install tk` 
        ::: 
 
        1. **Installer.** If you have downloaded an installer `.deb`, run it and follow the on-screen instructions. When the installation is completed, simply search for the **Emio Labs** application on your computer, as you would do with any other software.
@@ -64,9 +63,11 @@ Ensure your system meets the following minimum requirements:
   </TabItem>
   <TabItem value="macos" label="MacOS">
        :::important[requirements]
-       1. Install [Python 3.10](https://www.python.org/downloads/release/python-31011/) for MacOS from [python.org](http://python.org/). 
-       2. Download the file [requirements.txt](https://www.dropbox.com/scl/fi/ruzghkla5f2b2bfbng0cz/requirements.txt?rlkey=bipcw34buoegxqs101srpt20u&st=b8vw0dya&dl=1).
-       3. And finally, install the required Python modules by running `python -m pip install -r requirements.txt`.
+       - Unfortunately, EmioLabs is not code-signed. It means that MacOS adds a quarantine flag to the binaries. The result is a warning window with the message "emio-labs cannot be opened because the developer cannot be verified.", preventing to open the application.
+       To remove the quarantine flag, you can run the following command in a terminal:
+          ```bash
+          xattr -dr com.apple.quarantine /path/to/emio-labs.app
+          ```
        :::
 
        1. **Installer.** If you have downloaded an installer `.dmg`, run it and follow the on-screen instructions.
@@ -80,10 +81,10 @@ Check [Getting Starting with Emio](../../Users/Emio/getting-started-with-emio.md
 
 ### Running Emio Labs on MacOS
 :::warning
-The [Lab Design](https://docs-support.compliance-robotics.com/docs/v25.06/Users/EmioLabs/find-labs/#lab---design) is not working on MacOS due to an issue with `gmsh`.
+The [Lab Design](https://docs-support.compliance-robotics.com/docs/v25.06/Users/EmioLabs/find-labs/#lab---design) is not working on MacOS due to an issue with `gmsh`. Only on MacOS, the binaries of SOFA Robotics also prevent from importing SOFA modules from a script run with Python executable. 
 :::
 
-If you are running the Emio Labs on MacOS, you need to run it with **admin privileges**. This is necessary for the application to access certain system resources and functionalities, such as connecting to the real robot.
+If you are running the Emio Labs application on MacOS, you need to run it with **admin privileges**. This is necessary for the application to access certain system resources and functionalities, such as connecting to the real robot.
 
 To run the application with admin privileges, open a terminal and use the following command depending on the installation method you used:
 
@@ -97,16 +98,6 @@ If installed with the .dmg file:
 ```bash
 sudo /Applications/emio-labs.app/Contents/MacOS/emio-labs
 ```
-
-You may encounter a security warning when launching the application for the first time. 
-
-To resolve this:
-1. Open **System Settings**.
-2. Go to **Privacy & Security**.
-3. Under the **Security** section, click on **Open Anyway** next to the message about the blocked application 'emio-labs'.
-4. Confirm by clicking **Open Anyway** in the pop-up dialog.
-5. Enter your password if prompted.
-6. Restart the application.
 
 ## Application Overview
 
@@ -261,10 +252,6 @@ or if you have a requirement.txt file:
     ```
 
 Then, on the page of your lab in the Emio Labs application, clicking on the Python button <img className="drop-shadow" src="/img/logo_python.png" alt="python-icon" style={{borderRadius:0,width:20}}/> will install the extra Python packages in the `modules/site-packages` directory of your lab.
-
-:::warning
-If you are on MacOS, there is no Python shipped with Emio Labs. Use the Python you installed in the [installation process](#installation)
-:::
 
 ## Additional Resources
 
