@@ -1,6 +1,6 @@
 ---
 title: Create Your Own Lab
-sidebar_position: 4
+sidebar_position: 3
 ---
 
 import emio_labs_directory from './img/emio-labs-directory.png'
