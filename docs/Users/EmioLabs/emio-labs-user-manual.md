@@ -80,9 +80,6 @@ Ensure your system meets the following minimum requirements:
 Check [Getting Starting with Emio](../../Users/Emio/getting-started-with-emio.md) for instructions on how to connect Emio to your computer and pilot the real robot.
 
 ### Running Emio Labs on MacOS
-:::warning
-The [Lab Design](https://docs-support.compliance-robotics.com/docs/v25.06/Users/EmioLabs/find-labs/#lab---design) is not working on MacOS due to an issue with `gmsh`. 
-:::
 
 If you are running the Emio Labs application on MacOS, you need to run it with **admin privileges**. This is necessary for the application to access certain system resources and functionalities, such as connecting to the real robot.
 
