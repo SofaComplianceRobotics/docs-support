@@ -1,10 +1,11 @@
 # GUI User Manual
 
+import sofa_robotics from './img/program.gif';
 import lightmode from './img/gui-light-mode.png';
 import darkmode from './img/gui-dark-mode.png';
-import programwindow from './img/gui-program-window.png';
 import movewindow from './img/gui-move-window.png';
 import movepad from './img/gui-move-pad.png';
+import programwindow from './img/program-window.png';
 import myrobotwindow from './img/gui-myrobot-window.png';
 import plottingwindow from './img/gui-plotting-window.png';
 import simulationbutton from './img/gui-simulation-button.png';
@@ -14,7 +15,6 @@ import moveblock from './img/gui-move-block.png';
 import waitblock from './img/gui-wait-block.png';
 import pickblock from './img/gui-pick-block.png';
 import placeblock from './img/gui-place-block.png';
-import repeatblock from './img/gui-repeat-block.png';
 import interblocks from './img/gui-inter-blocks.png';
 import trackmenu from './img/gui-track-menu.png';
 import workbenches from './img/gui-workbenches.png';
@@ -23,6 +23,9 @@ export const BLOCK_SIZE = 15
 
 Learn how to use the graphical user interface (GUI) for SOFA Robotics, designed to facilitate the programming and control of your robot simulations.
 
+<img className="centered" src={sofa_robotics} alt="Programming Emio in SOFA Robotics" width="80%"/>
+<figcaption>The **SOFA Robotics** GUI.</figcaption>
+
 :::note[about]
 [SOFA](https://www.sofa-framework.org/) is an open-source framework designed for interactive mechanical simulations, with a strong focus on bio-mechanics and robotics. It provides advanced constitutive models and algorithms for efficiently computing both soft and rigid body dynamics. SOFA supports linear and non-linear elastic models, offers both explicit and implicit integration schemes, and includes traditional linear solvers.
 
@@ -30,9 +33,6 @@ At Compliance Robotics, we have developed a dedicated graphical user interface (
 :::
 
 ## GUI Overview
-
-<img className="centered" src={lightmode} alt="GUI in light mode" width="100%"/>
-<figcaption>Play/Pause/Step buttons and driving tab selection</figcaption>
 
 The software consists of three main components: a simulation **3D viewport**, where you can visualize the simulated robot, **workbenches**, and a series of **windows** that provide various functionalities.
 
@@ -52,13 +52,14 @@ The software consists of three main components: a simulation **3D viewport**, wh
 The **windows** offer various functionalities, enabling you to program or directly control your robot.
 
 - **Program:** Create a program for your robot  
-- **Move:** Directly control your robot using sliders for the tool center point’s (TCP) target or motor adjustments.  
-- **Input/Output (wip):** Pilot your robot or create your program using inputs from external software.  
+- **Move:** Directly control your robot using sliders for the tool center point’s (TCP) target or motor adjustments. 
 - **My Robot:** View information about the robot and adjust settings.  
+- **Dashboard:** Display and monitor simulation data.
 - **Plotting:** Display simulation data in graphical form.  
 - **Viewport:** The 3D view of the simulation.  
 - **Scene Graph**: View the scene graph of the simulation.  
-- **Log:** Display the log of the simulation.  
+- **Log:** Display the log of the simulation.   
+- **Input/Output (wip):** Pilot your robot or create your program using inputs from external software.  
 
 :::tip
 Saving the project for the current simulation (`SIMULATION_FILENAME.crproj` file) will save the layout of the windows and workbenches, among other things. You can save the project using **File > Save (Ctrl+S)**.
@@ -107,7 +108,7 @@ Switch the GUI between dark and light mode using the *sun*/*moon* button at the 
 <img className="centered" src={programwindow} alt="Program Window" width="100%"/>
 <figcaption>Program Window</figcaption>
 
-This window is used to program the robot. It is organized around a timeline. To program the robot (digital twin or real), add actions and modifiers blocks to tracks.
+This window is used to program the robot. It is organized around a timeline. To program the robot (digital twin or real), add actions blocks to tracks.
 
 The *Program Window* top bar contains the following buttons (from left to right):
 
@@ -121,7 +122,6 @@ The *Program Window* top bar contains the following buttons (from left to right)
 
 When the *Draw trajectory* button is toggled, you can highlight the section of the trajectory corresponding to a specific *Move Action Block* by hovering over the block with your mouse.
 
-
 #### Program Blocks
 There are several blocks to compose your program:
 
@@ -130,8 +130,7 @@ There are several blocks to compose your program:
     - *Wait*: Add a pause to your program
     - *Pick*: When equipped with a gripper, program the closing of the gripper
     - *Place*: Program the opening of the gripper
-- **Modifier** block:
-    - *Repeat*: Repeat a section of your program
+    - *Custom*: Create a custom block for any data in the simulation 
 
 All blocks have a contextual menu with utility actions:
 - *Add Before/After*: inserts a block before or after the block
@@ -209,34 +208,11 @@ They both have the same values:
 </div>
 </div>
 
-##### Repeat Modifier Block
-
-<div style={{display: "flex"}}>
-
-<div style={{flex: "1 1 0%"}}>
-The *Repeat* block allows to repeat mutiple times a part of the program. It does not have to exactly match the start or end of a block. 
-
-The values you can set for the *Repeat* block are:
-- *iterations*: the number of times you want to repeat what is in the block
-- *counts*: the remaining number of iterations to go through
-- *start time*: at what time in the timeline the repetition starts. You can drag the left side of the block to define it as well.
-- *end time*: the time in the timeline at which the repetition ends. You can drag the right side of the block to define it as well.
-
-</div>
-<div style={{flex: "0 0 40%"}}>
-<img className="centered" src={repeatblock} style={{maxHeight:BLOCK_SIZE*2+'vh', minHeight:'100px', objectFit: 'contain'}}/>
-<figcaption>Repeat block</figcaption>
-</div>
-</div>
-You can add this block using the menu of the track then **Add Modifier**.
-<img className="centered" src={trackmenu} style={{maxHeight:BLOCK_SIZE*1.1+'vh', minHeight:'50px', objectFit: 'contain'}}/>
-<figcaption>Track menu</figcaption>
-
 ### Move Window
 
 <div style={{display: "flex"}}>
 <div style={{flex: "1 1 0%"}}>
-The Move Window allows you to directly control your robot in real-time using sliders. There are typically two control modes available:
+The Move Window allows you to directly control your robot in real-time using sliders (in global or local frame). There are typically two control modes available:
 
 - **Effector Control:** Control the position and orientation of the robot's end-effector (TCP) using six sliders for X, Y, Z positions and Roll, Pitch, Yaw rotations.
 - **Motor Control:** Directly control individual motor angles of the robot using dedicated sliders for each angle.
