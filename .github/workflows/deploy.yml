@@ -45,6 +45,14 @@ jobs:
           out-file-path: 'docs/Developers'
           fileName: 'dynamixelmotors-api.md'
 
+      - name: Fetch SofaGLFW bindings docs
+        uses: robinraju/release-downloader@v1
+        with:
+          repository: 'SofaComplianceRobotics/SofaGLFW'
+          tag: 'release-robotics-with-imgui'
+          out-file-path: 'docs/Developers'
+          fileName: 'doc_Sofa_ImGui.md'
+
       - name: Install dependencies
         run: npm ci
       - name: Build website
