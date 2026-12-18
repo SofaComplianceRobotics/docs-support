@@ -26,7 +26,7 @@ jobs:
         with:
           repository: 'SofaComplianceRobotics/Emio.API'
           tag: 'release-main'
-          out-file-path: 'docs/Developers'
+          out-file-path: 'docs/Developers/PythonAPI'
           fileName: 'emio-api.md'
 
       - name: Fetch Emio SOFA API docs
@@ -34,7 +34,7 @@ jobs:
         with:
           repository: 'SofaComplianceRobotics/Emio.CoreAssets'
           tag: 'release-main'
-          out-file-path: 'docs/Developers'
+          out-file-path: 'docs/Developers/PythonAPI'
           fileName: 'emio-sofa-api.md'
 
       - name: Fetch DynamixelMotors API docs
@@ -42,7 +42,7 @@ jobs:
         with:
           repository: 'SofaComplianceRobotics/DynamixelMotorsAPI'
           tag: 'release-main'
-          out-file-path: 'docs/Developers'
+          out-file-path: 'docs/Developers/PythonAPI'
           fileName: 'dynamixelmotors-api.md'
 
       - name: Fetch SofaGLFW bindings docs
@@ -50,7 +50,7 @@ jobs:
         with:
           repository: 'SofaComplianceRobotics/SofaGLFW'
           tag: 'release-robotics-with-imgui'
-          out-file-path: 'docs/Developers'
+          out-file-path: 'docs/Developers/PythonAPI'
           fileName: 'doc_Sofa_ImGui.md'
 
       - name: Install dependencies
