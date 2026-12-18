@@ -19,8 +19,7 @@ No important changes have been made in this release.
 
 ### ✨ MacOS
 
-Since v25.12, Emio Labs was no longer compatible with MacOS. We are happy to announce that Emio Labs is now compatible with MacOS again. 
-
+Since v25.12, Emio Labs was no longer compatible with MacOS. We are happy to announce that you can use this new release of Emio Labs on your MacOS again. 
 
 ### ✨ Marimo
 

@@ -19,13 +19,13 @@ We are happy to announce **SOFA Robotics v26.12**, distributed with **Emio Labs 
 
 ### ✨ Pilot your Robot in the Local Frame
 
-From the Move Window, you can now choose to pilot your robot in the local frame of the robot. This allows you to move your robot in the direction of its end effector, which is more intuitive than moving it in the global frame.
+From the Move Window, you can now choose to pilot your robot in the local frame of the robot. This allows you to move your robot in the direction of its end effector, which can be more intuitive than moving it in the global frame.
 
 <img className="centered" src={local_frame} width="80%" style={{boxShadow:"rgba(149, 157, 165, 0.2) 0px 8px 24px"}}/>  
 
 ### ✨ Multi Tracks in the Program Window
 
-You can now create multiple tracks in the Program Window. This allows you to program multiple data at the same time, which is useful when you want to program parallel operations like opening a gripper while moving the robot. If you want Emio to throw objects it is now possible ! 
+You can now create multiple tracks in the Program Window. This allows you to program parallel operations like opening a gripper while moving the robot. If you want Emio to throw objects it is now possible ! 
 
 <img className="centered" src={multi_tracks} width="100%" style={{boxShadow:"rgba(149, 157, 165, 0.2) 0px 8px 24px"}}/>
 
@@ -33,7 +33,7 @@ You can now create multiple tracks in the Program Window. This allows you to pro
 
 ### ✨ New Window: Dashboard
 
-We have created a new window called **Dashboard**. It allows you to create a dashboard with the data you want to monitor. You can add any data from the Scene Graph Window, and save your layout for the next sessions. Add as many data as you want, of any type, and create your own dashboard to monitor your simulation. You can setup your Dashboard from the Python script, or directly from the GUI. In the GUI, drag and drop the data you want to monitor from the Scene Graph Window to the Dashboard Window. More information can be found in the [Users>SOFARobotics>Dashboard](https://docs-support.compliance-robotics.com/docs/v26.12/Users/SOFARobotics/dashboard/) page of the documentation or the [Developers>Python API>Sofa Robotics](https://docs-support.compliance-robotics.com/docs/v26.12/Developers/python-API/sofa-robotics/) page.
+We have created a new window called **Dashboard**. It allows you to display and monitor simulation data. You can add any data from the Scene Graph Window, and save your layout for the next sessions. Add as many data as you want, of any type, and create your own dashboard to monitor your simulation. You can setup your Dashboard from the Python script, or directly from the GUI. In the GUI, drag and drop the data you want to monitor from the Scene Graph Window to the Dashboard Window. More information can be found in the [Users>SOFARobotics>Dashboard](https://docs-support.compliance-robotics.com/docs/v26.12/Users/SOFARobotics/dashboard/) page of the documentation or the [Developers>Python API>Sofa Robotics](https://docs-support.compliance-robotics.com/docs/v26.12/Developers/python-API/sofa-robotics/) page.
 
 <img className="centered" src={dashboard_window} width="80%" style={{boxShadow:"rgba(149, 157, 165, 0.2) 0px 8px 24px"}}/>
 
