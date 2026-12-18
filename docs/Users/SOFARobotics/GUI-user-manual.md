@@ -8,6 +8,7 @@ import movepad from './img/gui-move-pad.png';
 import programwindow from './img/program-window.png';
 import myrobotwindow from './img/gui-myrobot-window.png';
 import plottingwindow from './img/gui-plotting-window.png';
+import dashboardwindow from './img/gui-dashboard-window.png';
 import simulationbutton from './img/gui-simulation-button.png';
 import viewportbuttons from './img/gui-viewport-buttons.png';
 import blockoptions from './img/gui-program-block-options.png';
@@ -15,6 +16,7 @@ import moveblock from './img/gui-move-block.png';
 import waitblock from './img/gui-wait-block.png';
 import pickblock from './img/gui-pick-block.png';
 import placeblock from './img/gui-place-block.png';
+import customblock from './img/gui-custom-block.png';
 import interblocks from './img/gui-inter-blocks.png';
 import trackmenu from './img/gui-track-menu.png';
 import workbenches from './img/gui-workbenches.png';
@@ -51,15 +53,15 @@ The software consists of three main components: a simulation **3D viewport**, wh
 
 The **windows** offer various functionalities, enabling you to program or directly control your robot.
 
-- **Program:** Create a program for your robot  
+- **Viewport:** The 3D view of the simulation.  
 - **Move:** Directly control your robot using sliders for the tool center point’s (TCP) target or motor adjustments. 
 - **My Robot:** View information about the robot and adjust settings.  
-- **Dashboard:** Display and monitor simulation data.
+- **Program:** Create a program for your robot  
 - **Plotting:** Display simulation data in graphical form.  
-- **Viewport:** The 3D view of the simulation.  
-- **Scene Graph**: View the scene graph of the simulation.  
+- **Dashboard:** Display and monitor simulation data.
 - **Log:** Display the log of the simulation.   
 - **Input/Output (wip):** Pilot your robot or create your program using inputs from external software.  
+- **Scene Graph**: View the scene graph of the simulation.  
 
 :::tip
 Saving the project for the current simulation (`SIMULATION_FILENAME.crproj` file) will save the layout of the windows and workbenches, among other things. You can save the project using **File > Save (Ctrl+S)**.
@@ -102,6 +104,57 @@ Switch the GUI between dark and light mode using the *sun*/*moon* button at the 
 </div>
 
 ## Windows
+
+### Move Window
+
+<div style={{display: "flex"}}>
+<div style={{flex: "1 1 0%"}}>
+The Move Window allows you to directly control your robot in real-time using sliders (in global or local frame). There are typically two control modes available:
+
+- **Effector Control:** Control the position and orientation of the robot's end-effector (TCP) using six sliders for X, Y, Z positions and Roll, Pitch, Yaw rotations.
+- **Motor Control:** Directly control individual motor angles of the robot using dedicated sliders for each angle.
+
+This window is particularly useful for:
+
+- Exploring the workspace of the robot
+- Testing specific positions that can be saved as waypoints in your program
+</div>
+<div style={{flex: "0 0 40%"}}>
+    <img className="centered" src={movewindow} alt="Move Window" width="100%"/>
+    <figcaption>Move Window</figcaption>
+</div>
+</div>
+
+<div style={{display: "flex"}}>
+<div style={{flex: "1 1 0%"}}>
+You can also control the TCP target position using the *Move Pad* widget.
+
+To control the target in a plane, 
+- grab the knob and drag it into the pad
+- press the left `Ctrl` keyboard key, to switch control to the third axis.
+</div>
+<div style={{flex: "0 0 40%"}}>
+    <img className="centered" src={movepad} alt="Move Window" width="100%"/>
+    <figcaption>Pad in Move Window</figcaption>
+</div>
+</div>
+
+### My Robot Window
+
+<div style={{display: "flex"}}>
+<div style={{flex: "1 1 0%"}}>
+The *My Robot Window* displays essential information about your robot and allows you to adjust various settings. What can be seen and modified is defined inside the simulation scene file.
+
+Key features include:
+- **Port Selection**: Select the port to which to connect and see the connection status. This means you can have multiple Emios connected to your computer.
+- **Robot Information:** View technical specifications
+- **Settings Configuration:** Adjust operational parameters such as maximum speed and acceleration
+</div>
+<div style={{flex: "0 0 40%"}}>
+    <img className="centered" src={myrobotwindow} alt="My Robot Window" width="100%"/>
+    <figcaption>My Robot Window</figcaption>
+</div>
+</div>
 
 ### Program Window
 
@@ -208,72 +261,19 @@ They both have the same values:
 </div>
 </div>
 
-### Move Window
+##### Custom Action Block
 
 <div style={{display: "flex"}}>
 <div style={{flex: "1 1 0%"}}>
-The Move Window allows you to directly control your robot in real-time using sliders (in global or local frame). There are typically two control modes available:
+The *Custom* block allows you program any simulation data. Just drag and drop the data you want to control from the *Scene Graph Window* into the *Custom Block*. You can then set the value of this data at the beginning and end of the block, given a duration.
 
-- **Effector Control:** Control the position and orientation of the robot's end-effector (TCP) using six sliders for X, Y, Z positions and Roll, Pitch, Yaw rotations.
-- **Motor Control:** Directly control individual motor angles of the robot using dedicated sliders for each angle.
-
-This window is particularly useful for:
-
-- Exploring the workspace of the robot
-- Testing specific positions that can be saved as waypoints in your program
 </div>
-<div style={{flex: "0 0 40%"}}>
-    <img className="centered" src={movewindow} alt="Move Window" width="100%"/>
-    <figcaption>Move Window</figcaption>
+<div style={{flex: "0 0 30%"}}>
+<img className="centered" src={customblock} style={{maxHeight:BLOCK_SIZE+'vh', minHeight:'100px', objectFit: 'contain'}} />
+<figcaption>Custom block</figcaption>
 </div>
 </div>
 
-<div style={{display: "flex"}}>
-<div style={{flex: "1 1 0%"}}>
-You can also control the TCP target position using the *Move Pad* widget.
-
-To control the target in a plane, 
-- grab the knob and drag it into the pad
-- press the left `Ctrl` keyboard key, to switch control to the third axis.
-</div>
-<div style={{flex: "0 0 40%"}}>
-    <img className="centered" src={movepad} alt="Move Window" width="100%"/>
-    <figcaption>Pad in Move Window</figcaption>
-</div>
-</div>
-
-### Input/Output Window (WIP)
-
-:::warning
-This window is under development. For now there are no suppor for ROS or any communication protocol.
-:::
-
-The Input/Output Window allows you to interface the simulation with external software. Using communication libraries like ROS (Robot Operating System), you can send data directly to control the robot's behavior.
-
-This integration enables:
-
-- Real-time control of the robot from external applications
-- Data exchange between the simulation and other robotics software
-- Implementation of custom control algorithms developed in other environments
-
-The window provides options to configure the communication settings and monitor the data flow between the simulation and external software.
-
-### My Robot Window
-
-<div style={{display: "flex"}}>
-<div style={{flex: "1 1 0%"}}>
-The *My Robot Window* displays essential information about your robot and allows you to adjust various settings. What can be seen and modified is defined inside the simulation scene file.
-
-Key features include:
-- **Port Selection**: Select the port to which to connect and see the connection status. This means you can have multiple Emios connected to your computer.
-- **Robot Information:** View technical specifications
-- **Settings Configuration:** Adjust operational parameters such as maximum speed and acceleration
-</div>
-<div style={{flex: "0 0 40%"}}>
-    <img className="centered" src={myrobotwindow} alt="My Robot Window" width="100%"/>
-    <figcaption>My Robot Window</figcaption>
-</div>
-</div>
 
 ### Plotting Window
 
@@ -299,3 +299,28 @@ This tool is particularly useful for:
 
 <img className="centered" src={plottingwindow} alt="Plotting Window" width="100%"/>
 <figcaption>Plotting Window</figcaption>
+
+### Dashboard Window
+
+The Dashboard Window lets you monitor simulation data by creating a customizable dashboard. Add any data, of any type, from the Scene Graph Window. Dashboard layouts can be saved and reused in future sessions.
+
+You can configure a dashboard in a Python script or directly in the GUI. To add data in the GUI, drag and drop items from the Scene Graph Window into the Dashboard Window, then save the project (ctrl+s) to persist the configuration.
+
+<img className="centered" src={dashboardwindow} alt="Dashboard Window" width="60%"/>
+<figcaption>Dashboard Window</figcaption>
+
+### Input/Output Window (WIP)
+
+:::warning
+This window is under development. For now there are no suppor for ROS or any communication protocol.
+:::
+
+The Input/Output Window allows you to interface the simulation with external software. Using communication libraries like ROS (Robot Operating System), you can send data directly to control the robot's behavior.
+
+This integration enables:
+
+- Real-time control of the robot from external applications
+- Data exchange between the simulation and other robotics software
+- Implementation of custom control algorithms developed in other environments
+
+The window provides options to configure the communication settings and monitor the data flow between the simulation and external software.

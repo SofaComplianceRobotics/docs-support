@@ -11,6 +11,7 @@ date: 2026-12-30T10:00
 
 import local_frame from './2026-12-release/img/local-frame.gif'
 import multi_tracks from './2026-12-release/img/multi-track.png'
+import dashboard_window from './2026-12-release/img/gui-dashboard-window.png'
 
 We are happy to announce **SOFA Robotics v26.12**, distributed with **Emio Labs v26.12** but not only!
 
@@ -33,6 +34,8 @@ You can now create multiple tracks in the Program Window. This allows you to pro
 ### ✨ New Window: Dashboard
 
 We have created a new window called **Dashboard**. It allows you to create a dashboard with the data you want to monitor. You can add any data from the Scene Graph Window, and save your layout for the next sessions. Add as many data as you want, of any type, and create your own dashboard to monitor your simulation. You can setup your Dashboard from the Python script, or directly from the GUI. In the GUI, drag and drop the data you want to monitor from the Scene Graph Window to the Dashboard Window. More information can be found in the [Users>SOFARobotics>Dashboard](https://docs-support.compliance-robotics.com/docs/v26.12/Users/SOFARobotics/dashboard/) page of the documentation or the [Developers>Python API>Sofa Robotics](https://docs-support.compliance-robotics.com/docs/v26.12/Developers/python-API/sofa-robotics/) page.
+
+<img className="centered" src={dashboard_window} width="80%" style={{boxShadow:"rgba(149, 157, 165, 0.2) 0px 8px 24px"}}/>
 
 ## Other changes
 
