@@ -13,7 +13,7 @@ import local_frame from './2026-12-release/img/local-frame.gif'
 import multi_tracks from './2026-12-release/img/multi-track.png'
 import dashboard_window from './2026-12-release/img/gui-dashboard-window.png'
 
-We are happy to announce **SOFA Robotics v26.12**, distributed with **Emio Labs v26.12** but not only!
+We are happy to announce **SOFA Robotics v26.12**, distributed with **Emio Labs v26.12** but [not only](https://github.com/SofaComplianceRobotics/SofaRobotics.CI/releases)!
 
 ## Highlights
 
