@@ -12,7 +12,7 @@ This document outlines the steps required to migrate your simulation python scri
 
 ## Migrate from v26.06 to v26.12
 
-In v26.12 the SOFA Robotics Python bindings API has been revamped. It should not break your simulation, only display `[DEPRECATED]` messages in the Log Window with instructions to update your scripts. For more info, you can also refer to the [SOFA Robotics Python bindings API documentation]().
+In v26.12 the SOFA Robotics Python bindings API has been revamped. It should not break your simulation, only display `[DEPRECATED]` messages in the Log Window with instructions to update your scripts. For more info, you can also refer to the [SOFA Robotics API documentation](./PythonAPI/doc_Sofa_ImGui.md).
 
 ## Migrate from v25.12 to v26.06
 
