@@ -265,7 +265,7 @@ They both have the same values:
 
 <div style={{display: "flex"}}>
 <div style={{flex: "1 1 0%"}}>
-The *Custom* block allows you program any simulation data. Just drag and drop the data you want to control from the *Scene Graph Window* into the *Custom Block*. You can then set the value of this data at the beginning and end of the block, given a duration.
+The *Custom* block allows you to program any simulation data. Just drag and drop the data you want to control from the *Scene Graph Window* into the *Custom Block*. You can then set the value of this data at the beginning and end of the block, given a duration.
 
 </div>
 <div style={{flex: "0 0 30%"}}>
