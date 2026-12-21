@@ -120,6 +120,10 @@ provided instructions by clicking on *Set up Emio*. We use colors to refer to th
        `[ERROR] No serial port found with manufacturer = FTDI`.  
        Installing the drivers should resolve this issue.
   </TabItem>
+  <TabItem value="macos" label="MacOS" default>
+
+       On MacOS, connecting Emio through additional hubs or adapters may prevent its camera from connecting. When using the camera, a single cable should connect Emio directly to the computer.
+  </TabItem>
 </Tabs>
 
 You will find a USB cable in the drawer to connect the robot to your computer. The robot also has a power supply and a switch.
