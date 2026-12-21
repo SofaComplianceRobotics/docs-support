@@ -10,6 +10,10 @@ This document outlines the steps required to migrate your simulation python scri
 **If not mentioned here**, your scripts should work without any modification.
 :::
 
+## Migrate from v26.06 to v26.12
+
+In v26.12 the SOFA Robotics Python bindings API has been revamped. It should not break your simulation, only display `[DEPRECATED]` messages in the Log Window with instructions to update your scripts. For more info, you can also refer to the [SOFA Robotics API documentation](../PythonAPI/doc_Sofa_ImGui).
+
 ## Migrate from v25.12 to v26.06
 
 In order to avoid possible conflicts, all the Emio-related Python packages have been moved to the new `emio` package. This means that the use of the `parts`, `utils` packages and `parameters` module is now deprecated. You will have until v26.12 to update your code. 

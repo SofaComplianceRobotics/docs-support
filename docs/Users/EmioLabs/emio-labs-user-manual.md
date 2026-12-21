@@ -66,38 +66,16 @@ Ensure your system meets the following minimum requirements:
        - Unfortunately, EmioLabs is not code-signed. It means that MacOS adds a quarantine flag to the binaries. The result is a warning window with the message "emio-labs cannot be opened because the developer cannot be verified.", preventing to open the application.
        To remove the quarantine flag, you can run the following command in a terminal:
           ```bash
-          xattr -dr com.apple.quarantine /path/to/emio-labs.app
+          xattr -crs /path/to/emio-labs.app
           ```
        :::
 
        1. **Installer.** If you have downloaded an installer `.dmg`, run it and follow the on-screen instructions.
        2. **Portable.** If you have downloaded the `.zip`, double-click the file to create a `.app` file.
-
-       To launch Emio Labs on MacOS, please refer to the [section below](#running-emio-labs-on-macos). 
   </TabItem>
 </Tabs>
 
 Check [Getting Starting with Emio](../../Users/Emio/getting-started-with-emio.md) for instructions on how to connect Emio to your computer and pilot the real robot.
-
-### Running Emio Labs on MacOS
-:::warning
-The [Lab Design](https://docs-support.compliance-robotics.com/docs/v25.06/Users/EmioLabs/find-labs/#lab---design) is not working on MacOS due to an issue with `gmsh`. 
-:::
-
-If you are running the Emio Labs application on MacOS, you need to run it with **admin privileges**. This is necessary for the application to access certain system resources and functionalities, such as connecting to the real robot.
-
-To run the application with admin privileges, open a terminal and use the following command depending on the installation method you used:
-
-If using the portable (unzipped .app file): 
-```bash
-cd path/to/where/you/unzipped/the/app
-sudo ./emio-labs.app/Contents/MacOS/emio-labs
-```
-
-If installed with the .dmg file:
-```bash
-sudo /Applications/emio-labs.app/Contents/MacOS/emio-labs
-```
 
 ## Application Overview
 

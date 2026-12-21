@@ -1,12 +1,14 @@
 # GUI User Manual
 
+import sofa_robotics from './img/program.gif';
 import lightmode from './img/gui-light-mode.png';
 import darkmode from './img/gui-dark-mode.png';
-import programwindow from './img/gui-program-window.png';
 import movewindow from './img/gui-move-window.png';
 import movepad from './img/gui-move-pad.png';
+import programwindow from './img/program-window.png';
 import myrobotwindow from './img/gui-myrobot-window.png';
 import plottingwindow from './img/gui-plotting-window.png';
+import dashboardwindow from './img/gui-dashboard-window.png';
 import simulationbutton from './img/gui-simulation-button.png';
 import viewportbuttons from './img/gui-viewport-buttons.png';
 import blockoptions from './img/gui-program-block-options.png';
@@ -14,7 +16,7 @@ import moveblock from './img/gui-move-block.png';
 import waitblock from './img/gui-wait-block.png';
 import pickblock from './img/gui-pick-block.png';
 import placeblock from './img/gui-place-block.png';
-import repeatblock from './img/gui-repeat-block.png';
+import customblock from './img/gui-custom-block.png';
 import interblocks from './img/gui-inter-blocks.png';
 import trackmenu from './img/gui-track-menu.png';
 import workbenches from './img/gui-workbenches.png';
@@ -23,16 +25,16 @@ export const BLOCK_SIZE = 15
 
 Learn how to use the graphical user interface (GUI) for SOFA Robotics, designed to facilitate the programming and control of your robot simulations.
 
+<img className="centered" src={sofa_robotics} alt="Programming Emio in SOFA Robotics" width="80%"/>
+<figcaption>The **SOFA Robotics** GUI.</figcaption>
+
 :::note[about]
 [SOFA](https://www.sofa-framework.org/) is an open-source framework designed for interactive mechanical simulations, with a strong focus on bio-mechanics and robotics. It provides advanced constitutive models and algorithms for efficiently computing both soft and rigid body dynamics. SOFA supports linear and non-linear elastic models, offers both explicit and implicit integration schemes, and includes traditional linear solvers.
 
-At Compliance Robotics, we have developed a dedicated graphical user interface (GUI) for SOFA, tailored specifically for robotics applications. This open-source software enables you to control and program your robot with ease.
+At Compliance Robotics, we have developed a dedicated graphical user interface (GUI) for SOFA, tailored specifically for robotics applications. This open-source software enables you to control and program your robot with ease. You can download SOFA Robotics directly from [this page](https://github.com/SofaComplianceRobotics/SofaRobotics.CI/releases).
 :::
 
 ## GUI Overview
-
-<img className="centered" src={lightmode} alt="GUI in light mode" width="100%"/>
-<figcaption>Play/Pause/Step buttons and driving tab selection</figcaption>
 
 The software consists of three main components: a simulation **3D viewport**, where you can visualize the simulated robot, **workbenches**, and a series of **windows** that provide various functionalities.
 
@@ -51,14 +53,15 @@ The software consists of three main components: a simulation **3D viewport**, wh
 
 The **windows** offer various functionalities, enabling you to program or directly control your robot.
 
-- **Program:** Create a program for your robot  
-- **Move:** Directly control your robot using sliders for the tool center point’s (TCP) target or motor adjustments.  
-- **Input/Output (wip):** Pilot your robot or create your program using inputs from external software.  
-- **My Robot:** View information about the robot and adjust settings.  
-- **Plotting:** Display simulation data in graphical form.  
 - **Viewport:** The 3D view of the simulation.  
+- **Move:** Directly control your robot using sliders for the tool center point’s (TCP) target or motor adjustments. 
+- **My Robot:** View information about the robot and adjust settings.  
+- **Program:** Create a program for your robot  
+- **Plotting:** Display simulation data in graphical form.  
+- **Dashboard:** Display and monitor simulation data.
+- **Log:** Display the log of the simulation.   
+- **Input/Output (wip):** Pilot your robot or create your program using inputs from external software.  
 - **Scene Graph**: View the scene graph of the simulation.  
-- **Log:** Display the log of the simulation.  
 
 :::tip
 Saving the project for the current simulation (`SIMULATION_FILENAME.crproj` file) will save the layout of the windows and workbenches, among other things. You can save the project using **File > Save (Ctrl+S)**.
@@ -102,12 +105,63 @@ Switch the GUI between dark and light mode using the *sun*/*moon* button at the 
 
 ## Windows
 
+### Move Window
+
+<div style={{display: "flex"}}>
+<div style={{flex: "1 1 0%"}}>
+The Move Window allows you to directly control your robot in real-time using sliders (in global or local frame). There are typically two control modes available:
+
+- **Effector Control:** Control the position and orientation of the robot's end-effector (TCP) using six sliders for X, Y, Z positions and Roll, Pitch, Yaw rotations.
+- **Motor Control:** Directly control individual motor angles of the robot using dedicated sliders for each angle.
+
+This window is particularly useful for:
+
+- Exploring the workspace of the robot
+- Testing specific positions that can be saved as waypoints in your program
+</div>
+<div style={{flex: "0 0 40%"}}>
+    <img className="centered" src={movewindow} alt="Move Window" width="100%"/>
+    <figcaption>Move Window</figcaption>
+</div>
+</div>
+
+<div style={{display: "flex"}}>
+<div style={{flex: "1 1 0%"}}>
+You can also control the TCP target position using the *Move Pad* widget.
+
+To control the target in a plane, 
+- grab the knob and drag it into the pad
+- press the left `Ctrl` keyboard key, to switch control to the third axis.
+</div>
+<div style={{flex: "0 0 40%"}}>
+    <img className="centered" src={movepad} alt="Move Window" width="100%"/>
+    <figcaption>Pad in Move Window</figcaption>
+</div>
+</div>
+
+### My Robot Window
+
+<div style={{display: "flex"}}>
+<div style={{flex: "1 1 0%"}}>
+The *My Robot Window* displays essential information about your robot and allows you to adjust various settings. What can be seen and modified is defined inside the simulation scene file.
+
+Key features include:
+- **Port Selection**: Select the port to which to connect and see the connection status. This means you can have multiple Emios connected to your computer.
+- **Robot Information:** View technical specifications
+- **Settings Configuration:** Adjust operational parameters such as maximum speed and acceleration
+</div>
+<div style={{flex: "0 0 40%"}}>
+    <img className="centered" src={myrobotwindow} alt="My Robot Window" width="100%"/>
+    <figcaption>My Robot Window</figcaption>
+</div>
+</div>
+
 ### Program Window
 
 <img className="centered" src={programwindow} alt="Program Window" width="100%"/>
 <figcaption>Program Window</figcaption>
 
-This window is used to program the robot. It is organized around a timeline. To program the robot (digital twin or real), add actions and modifiers blocks to tracks.
+This window is used to program the robot. It is organized around a timeline. To program the robot (digital twin or real), add actions blocks to tracks.
 
 The *Program Window* top bar contains the following buttons (from left to right):
 
@@ -121,7 +175,6 @@ The *Program Window* top bar contains the following buttons (from left to right)
 
 When the *Draw trajectory* button is toggled, you can highlight the section of the trajectory corresponding to a specific *Move Action Block* by hovering over the block with your mouse.
 
-
 #### Program Blocks
 There are several blocks to compose your program:
 
@@ -130,8 +183,7 @@ There are several blocks to compose your program:
     - *Wait*: Add a pause to your program
     - *Pick*: When equipped with a gripper, program the closing of the gripper
     - *Place*: Program the opening of the gripper
-- **Modifier** block:
-    - *Repeat*: Repeat a section of your program
+    - *Custom*: Create a custom block for any data in the simulation 
 
 All blocks have a contextual menu with utility actions:
 - *Add Before/After*: inserts a block before or after the block
@@ -209,95 +261,19 @@ They both have the same values:
 </div>
 </div>
 
-##### Repeat Modifier Block
-
-<div style={{display: "flex"}}>
-
-<div style={{flex: "1 1 0%"}}>
-The *Repeat* block allows to repeat mutiple times a part of the program. It does not have to exactly match the start or end of a block. 
-
-The values you can set for the *Repeat* block are:
-- *iterations*: the number of times you want to repeat what is in the block
-- *counts*: the remaining number of iterations to go through
-- *start time*: at what time in the timeline the repetition starts. You can drag the left side of the block to define it as well.
-- *end time*: the time in the timeline at which the repetition ends. You can drag the right side of the block to define it as well.
-
-</div>
-<div style={{flex: "0 0 40%"}}>
-<img className="centered" src={repeatblock} style={{maxHeight:BLOCK_SIZE*2+'vh', minHeight:'100px', objectFit: 'contain'}}/>
-<figcaption>Repeat block</figcaption>
-</div>
-</div>
-You can add this block using the menu of the track then **Add Modifier**.
-<img className="centered" src={trackmenu} style={{maxHeight:BLOCK_SIZE*1.1+'vh', minHeight:'50px', objectFit: 'contain'}}/>
-<figcaption>Track menu</figcaption>
-
-### Move Window
+##### Custom Action Block
 
 <div style={{display: "flex"}}>
 <div style={{flex: "1 1 0%"}}>
-The Move Window allows you to directly control your robot in real-time using sliders. There are typically two control modes available:
+The *Custom* block allows you to program any simulation data. Just drag and drop the data you want to control from the *Scene Graph Window* into the *Custom Block*. You can then set the value of this data at the beginning and end of the block, given a duration.
 
-- **Effector Control:** Control the position and orientation of the robot's end-effector (TCP) using six sliders for X, Y, Z positions and Roll, Pitch, Yaw rotations.
-- **Motor Control:** Directly control individual motor angles of the robot using dedicated sliders for each angle.
-
-This window is particularly useful for:
-
-- Exploring the workspace of the robot
-- Testing specific positions that can be saved as waypoints in your program
 </div>
-<div style={{flex: "0 0 40%"}}>
-    <img className="centered" src={movewindow} alt="Move Window" width="100%"/>
-    <figcaption>Move Window</figcaption>
+<div style={{flex: "0 0 30%"}}>
+<img className="centered" src={customblock} style={{maxHeight:BLOCK_SIZE+'vh', minHeight:'100px', objectFit: 'contain'}} />
+<figcaption>Custom block</figcaption>
 </div>
 </div>
 
-<div style={{display: "flex"}}>
-<div style={{flex: "1 1 0%"}}>
-You can also control the TCP target position using the *Move Pad* widget.
-
-To control the target in a plane, 
-- grab the knob and drag it into the pad
-- press the left `Ctrl` keyboard key, to switch control to the third axis.
-</div>
-<div style={{flex: "0 0 40%"}}>
-    <img className="centered" src={movepad} alt="Move Window" width="100%"/>
-    <figcaption>Pad in Move Window</figcaption>
-</div>
-</div>
-
-### Input/Output Window (WIP)
-
-:::warning
-This window is under development. For now there are no suppor for ROS or any communication protocol.
-:::
-
-The Input/Output Window allows you to interface the simulation with external software. Using communication libraries like ROS (Robot Operating System), you can send data directly to control the robot's behavior.
-
-This integration enables:
-
-- Real-time control of the robot from external applications
-- Data exchange between the simulation and other robotics software
-- Implementation of custom control algorithms developed in other environments
-
-The window provides options to configure the communication settings and monitor the data flow between the simulation and external software.
-
-### My Robot Window
-
-<div style={{display: "flex"}}>
-<div style={{flex: "1 1 0%"}}>
-The *My Robot Window* displays essential information about your robot and allows you to adjust various settings. What can be seen and modified is defined inside the simulation scene file.
-
-Key features include:
-- **Port Selection**: Select the port to which to connect and see the connection status. This means you can have multiple Emios connected to your computer.
-- **Robot Information:** View technical specifications
-- **Settings Configuration:** Adjust operational parameters such as maximum speed and acceleration
-</div>
-<div style={{flex: "0 0 40%"}}>
-    <img className="centered" src={myrobotwindow} alt="My Robot Window" width="100%"/>
-    <figcaption>My Robot Window</figcaption>
-</div>
-</div>
 
 ### Plotting Window
 
@@ -323,3 +299,28 @@ This tool is particularly useful for:
 
 <img className="centered" src={plottingwindow} alt="Plotting Window" width="100%"/>
 <figcaption>Plotting Window</figcaption>
+
+### Dashboard Window
+
+The Dashboard Window lets you monitor simulation data by creating a customizable dashboard. Add any data, of any type, from the Scene Graph Window. Dashboard layouts can be saved and reused in future sessions.
+
+You can configure a dashboard in a Python script or directly in the GUI. To add data in the GUI, drag and drop items from the Scene Graph Window into the Dashboard Window, then save the project (ctrl+s) to persist the configuration.
+
+<img className="centered" src={dashboardwindow} alt="Dashboard Window" width="60%"/>
+<figcaption>Dashboard Window</figcaption>
+
+### Input/Output Window (WIP)
+
+:::warning
+This window is under development. For now there are no suppor for ROS or any communication protocol.
+:::
+
+The Input/Output Window allows you to interface the simulation with external software. Using communication libraries like ROS (Robot Operating System), you can send data directly to control the robot's behavior.
+
+This integration enables:
+
+- Real-time control of the robot from external applications
+- Data exchange between the simulation and other robotics software
+- Implementation of custom control algorithms developed in other environments
+
+The window provides options to configure the communication settings and monitor the data flow between the simulation and external software.

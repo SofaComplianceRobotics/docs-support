@@ -43,11 +43,15 @@ const config: Config = {
       'classic',
       {
         docs: {
-          lastVersion: "v26.06",
+          lastVersion: "v26.12",
           versions: {
             current: {
-              label: 'v26.12-coming',
+              label: 'v27.06-coming',
               path: 'next',
+            },
+            "v26.12": {
+              label: 'v26.12',
+              path: 'v26.12',
             },
             "v26.06": {
               label: 'v26.06',
