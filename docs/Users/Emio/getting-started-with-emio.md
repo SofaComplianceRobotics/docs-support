@@ -143,7 +143,7 @@ To connect Emio to your computer:
 :::note
 To pilot Emio, you have two options: 
 1. You can use [Emio Labs](../../../Users/EmioLabs/), which provides an intuitive interface to launch SOFA Robotics and run simulations to solve Emio's inverse kinematics and control the robot's end-effector.
-2. Or you can use the [Emio API](../../../Developers/emio-api/), which allows you to pilot the motors of Emio programmatically using Python.  
+2. Or you can use the [Emio API](../../../Developers/PythonAPI/emio-api/), which allows you to pilot the motors of Emio programmatically using Python.  
 
 You can find more information about these two options in the following sections.
 :::
@@ -230,7 +230,7 @@ Calibration can be done using several methods: with Emio Labs or with the Emio A
     ```bash
     python -m emioapi calibrate
     ```
-    For more information, go to the [Emio API documentation](../../../Developers/emio-api/#calibrate) and follow the instructions to start the calibration process.
+    For more information, go to the [Emio API documentation](../../../Developers/PythonAPI/emio-api/#calibrate) and follow the instructions to start the calibration process.
   </TabItem>
 </Tabs>
 
