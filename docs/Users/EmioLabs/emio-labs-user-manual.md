@@ -71,7 +71,7 @@ Ensure your system meets the following minimum requirements:
        :::
 
        1. **Installer.** If you have downloaded an installer `.dmg`, run it and follow the on-screen instructions.
-       2. **Portable.** If you have downloaded the `.zip`, double-click the file to create a `.app` file.
+       2. **Portable.** If you have downloaded the `.zip`, unzip it using the `unzip` utility instead of the built-in Archive Utility of Finder because it can break some symbolic links in the archive.
   </TabItem>
 </Tabs>
 
