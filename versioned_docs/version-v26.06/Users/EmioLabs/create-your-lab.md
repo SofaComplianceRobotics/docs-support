@@ -78,7 +78,7 @@ For paths in the `pyargs` arguments of `python-button` and `runsofa-button`, sin
 :::
 
 ### Add Python Packages
-If you want to install additional Python packages for your lab, follow the steps in [this section](../emio-labs-user-manual#install-python-packages-for-emio-labs).
+If you want to install additional Python packages for your lab, follow the steps in [this section](../emio-labs-user-manual#installing-python-packages-for-emio-labs).
 
 ### Add a Built-In Module
 
